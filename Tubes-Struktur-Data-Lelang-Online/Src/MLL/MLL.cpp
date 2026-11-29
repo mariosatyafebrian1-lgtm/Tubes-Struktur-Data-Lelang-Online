@@ -158,11 +158,7 @@ void deleteRelasi(ListRelasi &L, adrRelasi R) {
     }
 }
 
-void deletePeserta(
-    ListPeserta &LP,
-    ListRelasi &LR,
-    string ID
-) {
+void deletePeserta(ListPeserta &LP,ListRelasi &LR,string ID) {
     adrPeserta P = searchPeserta(LP, ID);
 
     if (P != nullptr) {
@@ -196,11 +192,7 @@ void deletePeserta(
     }
 }
 
-void deleteBarang(
-    ListBarang &LB,
-    ListRelasi &LR,
-    string kode
-) {
+void deleteBarang(ListBarang &LB,ListRelasi &LR,string kode) {
     adrBarang P = searchBarang(LB, kode);
 
     if (P != nullptr) {
@@ -236,11 +228,7 @@ void deleteBarang(
     }
 }
 
-bool isRelated(
-    ListRelasi L,
-    adrPeserta P,
-    adrBarang B
-) {
+bool isRelated(ListRelasi L,adrPeserta P,adrBarang B) {
     adrRelasi R = L.first;
     bool ditemukan = false;
 
@@ -304,10 +292,7 @@ void displayRelasi(ListRelasi L) {
     }
 }
 
-void displayPesertaBarang(
-    ListPeserta LP,
-    ListRelasi LR
-) {
+void displayPesertaBarang(ListPeserta LP,ListRelasi LR) {
     adrPeserta P = LP.first;
 
     while (P != nullptr) {
@@ -335,10 +320,7 @@ void displayPesertaBarang(
     }
 }
 
-void displayBarangPeserta(
-    ListBarang LB,
-    ListRelasi LR
-) {
+void displayBarangPeserta(ListBarang LB,ListRelasi LR) {
     adrBarang P = LB.first;
 
     while (P != nullptr) {
