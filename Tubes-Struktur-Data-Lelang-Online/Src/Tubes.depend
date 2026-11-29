@@ -1,0 +1,12 @@
+# depslib dependency file v1.0
+1795849957 source:d:\semester 3\struktur data\tubes-struktur-data-lelang-online\tubes-struktur-data-lelang-online\src\bst\bst.cpp
+
+1795944520 source:d:\semester 3\struktur data\tubes-struktur-data-lelang-online\tubes-struktur-data-lelang-online\src\mll\mll.cpp
+	"MLL.h"
+
+1795944237 d:\semester 3\struktur data\tubes-struktur-data-lelang-online\tubes-struktur-data-lelang-online\src\mll\mll.h
+	<iostream>
+	<string>
+
+1795849957 source:d:\semester 3\struktur data\tubes-struktur-data-lelang-online\tubes-struktur-data-lelang-online\src\system\system.cpp
+

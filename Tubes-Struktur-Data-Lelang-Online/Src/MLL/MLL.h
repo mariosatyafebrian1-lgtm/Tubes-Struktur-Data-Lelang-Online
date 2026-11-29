@@ -1,47 +1,112 @@
 #ifndef MLL_H_INCLUDED
 #define MLL_H_INCLUDED
 
+#include <iostream>
+#include <string>
+
 using namespace std;
 
-struct infoBarang {
+typedef struct elmPeserta *adrPeserta;
+typedef struct elmBarang *adrBarang;
+typedef struct elmRelasi *adrRelasi;
+
+//PESERTA
+struct Peserta {
+    string ID;
     string nama;
-    string id;
+    long long saldoDeposit;
 };
 
-struct infoPelanggan {
+// INFO BARANG
+struct Barang {
+    string kode;
     string nama;
-    string id;
-    string alamat;
-
+    string kategori;
+    long long hargaAwal;
+    bool statusDitutup;
 };
 
-struct infoBid {
-    int Bid;
-    string id;
+// INFO BID
 
+struct Bid {
+    string IDBid;
+    long long nominal;
+    int urutanWaktu;
 };
 
-typedef struct elemenMahasiswa *adrMahasiswa;
-typedef struct elemenMataKuliah *adrMataKuliah;
-typedef struct elemenMataKuliah *adrMataKuliah;
-
-struct elemenMataKuliah {
-    MataKuliah info;
-    adrMataKuliah next;
-    adrMataKuliah prev;
+// ELEMEN PESERTA (SLL)
+struct elmPeserta {
+    Peserta info;
+    adrPeserta next;
 };
 
-struct elemenMahasiswa {
-    Mahasiswa info;
-    adrMahasiswa next;
-    adrMahasiswa prev;
-    adrMataKuliah firstMK;
+// ELEMEN BARANG (DLL)
+struct elmBarang {
+    Barang info;
+    adrBarang next;
+    adrBarang prev;
 };
 
-struct ListMahasiswa {
-    adrMahasiswa first;
-    adrMahasiswa last;
+// ELEMEN RELASI (DLL)
+struct elmRelasi {
+    Bid info;
+
+    adrPeserta peserta;
+    adrBarang barang;
+
+    adrRelasi next;
+    adrRelasi prev;
+};
+
+// LIST PESERTA
+struct ListPeserta {
+    adrPeserta first;
+};
+
+// LIST BARANG
+struct ListBarang {
+    adrBarang first;
+    adrBarang last;
+};
+
+// LIST RELASI
+struct ListRelasi {
+    adrRelasi first;
+    adrRelasi last;
+};
+
+// MULTI LINKED LIST
+struct MultiList {
+    ListPeserta peserta;
+    ListBarang barang;
+    ListRelasi relasi;
 };
 
 
-#endif // MLL_H_INCLUDED
+
+void createList(MultiList &L);
+bool isEmptyPeserta(ListPeserta L);
+bool isEmptyBarang(ListBarang L);
+bool isEmptyRelasi(ListRelasi L);
+adrPeserta createElemenPeserta(Peserta data);
+adrBarang createElemenBarang(Barang data);
+adrRelasi createElemenRelasi(Bid data,adrPeserta P,adrBarang B);
+adrPeserta searchPeserta(ListPeserta L, string ID);
+adrBarang searchBarang(ListBarang L, string kode);
+adrRelasi searchRelasi(ListRelasi L, string IDBid);
+void addPeserta(ListPeserta &L, adrPeserta P);
+void addBarang(ListBarang &L, adrBarang P);
+void addRelasi(ListRelasi &L, adrRelasi R);
+void deleteRelasi(ListRelasi &L, adrRelasi R);
+void deletePeserta(ListPeserta &LP,ListRelasi &LR,string ID);
+void deleteBarang(ListBarang &LB,ListRelasi &LR,string kode);
+bool isRelated(ListRelasi L,adrPeserta P,adrBarang B);
+void displayPeserta(ListPeserta L);
+void displayBarang(ListBarang L);
+void displayRelasi(ListRelasi L);
+void displayPesertaBarang(ListPeserta LP,ListRelasi LR);
+void displayBarangPeserta(ListBarang LB,ListRelasi LR);
+int countBidByPeserta(ListRelasi L, adrPeserta P);
+int countBidByBarang(ListRelasi L, adrBarang B);
+
+#endif

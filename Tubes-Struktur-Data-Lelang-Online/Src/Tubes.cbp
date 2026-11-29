@@ -32,6 +32,12 @@
 			<Add option="-Wall" />
 			<Add option="-fexceptions" />
 		</Compiler>
+		<Unit filename="BST/BST.cpp" />
+		<Unit filename="BST/BST.h" />
+		<Unit filename="MLL/MLL.cpp" />
+		<Unit filename="MLL/MLL.h" />
+		<Unit filename="System/System.cpp" />
+		<Unit filename="System/System.h" />
 		<Unit filename="main.cpp" />
 		<Extensions />
 	</Project>
