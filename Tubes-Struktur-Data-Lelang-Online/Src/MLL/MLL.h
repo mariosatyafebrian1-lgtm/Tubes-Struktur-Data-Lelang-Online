@@ -27,7 +27,6 @@ struct Barang {
 };
 
 // INFO BID
-
 struct Bid {
     string IDBid;
     long long nominal;
