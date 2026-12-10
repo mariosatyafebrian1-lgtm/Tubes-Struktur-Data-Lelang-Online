@@ -4,7 +4,10 @@
 #include "MLL.h"
 #include "BST.h"
 
+<<<<<<< HEAD
 <<<<<<< Updated upstream
+=======
+>>>>>>> a94d2fd007442152f96dfb9de52cb9672495a5a2
 
 void buatSistem(MultiList &L, BST &T);
 void tambahPeserta(MultiList &L);
@@ -14,6 +17,7 @@ void tampilPeserta(ListPeserta LP);
 void lakukanBid(MultiList &L, BST &T);
 adrRelasi cariBidTertinggi(ListRelasi LR, adrBarang B);
 void periksaWaktuLelang(MultiList &L);
+<<<<<<< HEAD
 =======
 // Inisialisasi sistem
 void buatSistem(MultiList &L, BST &T);
@@ -39,6 +43,8 @@ void periksaWaktuLelang(MultiList &L);
 
 // Menampilkan hasil
 >>>>>>> Stashed changes
+=======
+>>>>>>> a94d2fd007442152f96dfb9de52cb9672495a5a2
 void tampilRiwayatBid(BST T, adrBarang B);
 void tampilPemenang(MultiList L, adrBarang B);
 
