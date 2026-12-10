@@ -3,12 +3,14 @@
 
 #include <iostream>
 #include <string>
+#include <ctime>
 
 using namespace std;
 
 typedef struct elmPeserta *adrPeserta;
 typedef struct elmBarang *adrBarang;
 typedef struct elmRelasi *adrRelasi;
+struct BST;
 
 //PESERTA
 struct Peserta {
@@ -24,6 +26,7 @@ struct Barang {
     string kategori;
     long long hargaAwal;
     bool statusDitutup;
+    time_t waktuBerakhir;
 };
 
 // INFO BID
@@ -95,10 +98,10 @@ adrBarang searchBarang(ListBarang L, string kode);
 adrRelasi searchRelasi(ListRelasi L, string IDBid);
 void addPeserta(ListPeserta &L, adrPeserta P);
 void addBarang(ListBarang &L, adrBarang P);
-void addRelasi(ListRelasi &L, adrRelasi R);
-void deleteRelasi(ListRelasi &L, adrRelasi R);
-void deletePeserta(ListPeserta &LP,ListRelasi &LR,string ID);
-void deleteBarang(ListBarang &LB,ListRelasi &LR,string kode);
+void addRelasi(ListRelasi &L, BST &T, adrRelasi R);
+void deleteRelasi(ListRelasi &L, BST &T, adrRelasi R);
+void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID);
+void deleteBarang(ListBarang &LB, ListRelasi &LR, BST &T, string kode);
 bool isRelated(ListRelasi L,adrPeserta P,adrBarang B);
 void displayPeserta(ListPeserta L);
 void displayBarang(ListBarang L);
