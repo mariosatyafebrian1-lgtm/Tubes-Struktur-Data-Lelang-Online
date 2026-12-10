@@ -6,22 +6,22 @@ void createBST(BST &T){
 }
 
 bool isEmpty(BST T){
-    return T == nullptr;
+    return T.root == nullptr;
 }
 adrBST createNodeBST(adrRelasi R){
     adrBST P = new elmBST;
-    P.key = R->info.nominal;
-    P.bid = R;
-    P.left = nullptr;
-    P.right = nullptr;
+    P->key = R->info.nominal;
+    P->bid = R;
+    P->left = nullptr;
+    P->right = nullptr;
 
     return P;
 }
 void insertBST(BST &T, adrRelasi R){
-    adrBST P = createNodeBST(R)
+    adrBST P = createNodeBST(R);
 
     if (isEmpty(T)){
-        T.root = R;
+        T.root = P;
     }else{
         adrBST Q = T.root;
         adrBST Parent = nullptr;
@@ -122,7 +122,7 @@ adrBST findMin(adrBST P){
 }
 
 void preOrder(adrBST P){
-    if (P !- nullptr){
+    if (P != nullptr){
         cout << P->key << " ";
         preOrder(P->left);
         preOrder(P->right);
@@ -141,7 +141,7 @@ void postOrder(adrBST P){
     if (P != nullptr){
         postOrder(P->left);
         postOrder(P->right);
-        count << P->key << " ";
+        cout << P->key << " ";
     }
 }
 
