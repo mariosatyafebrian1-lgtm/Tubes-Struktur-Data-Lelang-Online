@@ -12,14 +12,13 @@ typedef struct elmBarang *adrBarang;
 typedef struct elmRelasi *adrRelasi;
 struct BST;
 
-//PESERTA
 struct Peserta {
     string ID;
     string nama;
     long long saldoDeposit;
 };
 
-// INFO BARANG
+
 struct Barang {
     string kode;
     string nama;
@@ -29,27 +28,23 @@ struct Barang {
     time_t waktuBerakhir;
 };
 
-// INFO BID
 struct Bid {
     string IDBid;
     long long nominal;
     int urutanWaktu;
 };
 
-// ELEMEN PESERTA (SLL)
 struct elmPeserta {
     Peserta info;
     adrPeserta next;
 };
 
-// ELEMEN BARANG (DLL)
 struct elmBarang {
     Barang info;
     adrBarang next;
     adrBarang prev;
 };
 
-// ELEMEN RELASI (DLL)
 struct elmRelasi {
     Bid info;
 
@@ -60,24 +55,20 @@ struct elmRelasi {
     adrRelasi prev;
 };
 
-// LIST PESERTA
 struct ListPeserta {
     adrPeserta first;
 };
 
-// LIST BARANG
 struct ListBarang {
     adrBarang first;
     adrBarang last;
 };
 
-// LIST RELASI
 struct ListRelasi {
     adrRelasi first;
     adrRelasi last;
 };
 
-// MULTI LINKED LIST
 struct MultiList {
     ListPeserta peserta;
     ListBarang barang;
