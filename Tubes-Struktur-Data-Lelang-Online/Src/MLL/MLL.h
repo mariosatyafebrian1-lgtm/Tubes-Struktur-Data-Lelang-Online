@@ -25,6 +25,7 @@ struct Barang {
     string kategori;
     long long hargaAwal;
     bool statusDitutup;
+    time_t waktuBerakhir;
 };
 
 // INFO BID
