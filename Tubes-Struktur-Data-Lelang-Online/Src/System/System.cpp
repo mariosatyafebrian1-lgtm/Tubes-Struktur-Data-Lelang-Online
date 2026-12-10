@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 #include "System.h"
 #include <iostream>
 #include <string>
@@ -325,6 +324,3 @@ void tampilPemenang(MultiList L, adrBarang B) {
              << tertinggi->info.nominal << endl;
     }
 }
-
-=======
->>>>>>> 36d8e0baf4514b25306e0182bb4b3cf314739a13
