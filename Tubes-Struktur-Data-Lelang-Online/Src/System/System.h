@@ -19,7 +19,7 @@ void tampilBarang(ListBarang LB);
 void tampilPeserta(ListPeserta LP);
 void lakukanBid(MultiList &L, BST &T);
 adrRelasi cariBidTertinggi(ListRelasi LR, adrBarang B);
-void periksaWaktuLelang(MultiList &L);
+void periksaWaktuLelang(MultiList &L);s
 void tampilRiwayatBid(BST T, adrBarang B);
 void tampilPemenang(MultiList L, adrBarang B);
 
