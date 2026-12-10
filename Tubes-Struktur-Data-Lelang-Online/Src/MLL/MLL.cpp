@@ -1,4 +1,5 @@
 #include "MLL.h"
+#include "BST/BST.h"
 
 void createList(MultiList &L) {
     L.peserta.first = nullptr;
@@ -123,7 +124,7 @@ void addBarang(ListBarang &L, adrBarang P) {
     }
 }
 
-void addRelasi(ListRelasi &L, adrRelasi R) {
+void addRelasi(ListRelasi &L, BST &T, adrRelasi R) {
     if (R != nullptr) {
         R->prev = nullptr;
         R->next = L.first;
@@ -135,11 +136,15 @@ void addRelasi(ListRelasi &L, adrRelasi R) {
             L.first->prev = R;
             L.first = R;
         }
+
+        insertBST(T, R);
     }
 }
 
-void deleteRelasi(ListRelasi &L, adrRelasi R) {
+void deleteRelasi(ListRelasi &L, BST &T, adrRelasi R) {
     if (R != nullptr) {
+        deleteBST(T, R->info.nominal, R);
+
         if (R == L.first && R == L.last) {
             L.first = nullptr;
             L.last = nullptr;
@@ -158,7 +163,7 @@ void deleteRelasi(ListRelasi &L, adrRelasi R) {
     }
 }
 
-void deletePeserta(ListPeserta &LP,ListRelasi &LR,string ID) {
+void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID) {
     adrPeserta P = searchPeserta(LP, ID);
 
     if (P != nullptr) {
@@ -169,7 +174,7 @@ void deletePeserta(ListPeserta &LP,ListRelasi &LR,string ID) {
             adrRelasi temp = R->next;
 
             if (R->peserta == P) {
-                deleteRelasi(LR, R);
+                deleteRelasi(LR, T, R);
             }
 
             R = temp;
@@ -192,7 +197,7 @@ void deletePeserta(ListPeserta &LP,ListRelasi &LR,string ID) {
     }
 }
 
-void deleteBarang(ListBarang &LB,ListRelasi &LR,string kode) {
+void deleteBarang(ListBarang &LB, ListRelasi &LR, BST &T, string kode) {
     adrBarang P = searchBarang(LB, kode);
 
     if (P != nullptr) {
@@ -203,7 +208,7 @@ void deleteBarang(ListBarang &LB,ListRelasi &LR,string kode) {
             adrRelasi temp = R->next;
 
             if (R->barang == P) {
-                deleteRelasi(LR, R);
+                deleteRelasi(LR, T, R);
             }
 
             R = temp;

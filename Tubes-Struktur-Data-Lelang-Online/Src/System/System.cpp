@@ -324,4 +324,3 @@ void tampilPemenang(MultiList L, adrBarang B) {
              << tertinggi->info.nominal << endl;
     }
 }
-

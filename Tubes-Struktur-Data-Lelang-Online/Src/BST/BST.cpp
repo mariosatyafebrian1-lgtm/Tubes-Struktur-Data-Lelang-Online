@@ -1,7 +1,23 @@
 #include <iostream>
 #include "BST.h"
 
+using namespace std;
+
+static void destroyBSTNode(adrBST P) {
+    if (P != nullptr) {
+        destroyBSTNode(P->left);
+        destroyBSTNode(P->right);
+        delete P;
+    }
+}
+
 void createBST(BST &T){
+    destroyBSTNode(T.root);
+    T.root = nullptr;
+}
+
+void destroyBST(BST &T) {
+    destroyBSTNode(T.root);
     T.root = nullptr;
 }
 
@@ -9,6 +25,9 @@ bool isEmpty(BST T){
     return T.root == nullptr;
 }
 adrBST createNodeBST(adrRelasi R){
+    if (R == nullptr){
+        return nullptr;
+    }
     adrBST P = new elmBST;
     P->key = R->info.nominal;
     P->bid = R;
@@ -20,24 +39,26 @@ adrBST createNodeBST(adrRelasi R){
 void insertBST(BST &T, adrRelasi R){
     adrBST P = createNodeBST(R);
 
-    if (isEmpty(T)){
-        T.root = P;
-    }else{
-        adrBST Q = T.root;
-        adrBST Parent = nullptr;
-
-        while (Q != nullptr){
-            Parent = Q;
-            if (P->key < Q->key){
-                Q = Q->left;
-            }else{
-                Q = Q->right;
-            }
-        }
-        if (P->key < Parent->key){
-            Parent->left = P;
+    if (P != nullptr){
+        if (isEmpty(T)){
+            T.root = P;
         }else{
-            Parent->right = P;
+            adrBST Q = T.root;
+            adrBST Parent = nullptr;
+
+            while (Q != nullptr){
+                Parent = Q;
+                if (P->key < Q->key){
+                    Q = Q->left;
+                }else{
+                    Q = Q->right;
+                }
+            }
+            if (P->key < Parent->key){
+                Parent->left = P;
+            }else{
+                Parent->right = P;
+            }
         }
     }
 }
@@ -70,25 +91,22 @@ adrBST deleteNodeBST(adrBST P, long long key, adrRelasi R) {
         } else {
             if (P->left == nullptr && P->right == nullptr) {
                 delete P;
-                P = nullptr;
+                return nullptr;
             } else if (P->left == nullptr) {
-                adrBST temp = P;
-                P = P->right;
-                delete temp;
+                adrBST temp = P->right;
+                delete P;
+                return temp;
             } else if (P->right == nullptr) {
-                adrBST temp = P;
-                P = P->left;
-                delete temp;
+                adrBST temp = P->left;
+                delete P;
+                return temp;
             } else {
                 adrBST successor = findMin(P->right);
 
                 P->key = successor->key;
                 P->bid = successor->bid;
 
-                P->right = deleteNodeBST(
-                    P->right,
-                    successor->key,
-                    successor->bid
+                P->right = deleteNodeBST(P->right, successor->key, successor->bid
                 );
             }
         }
@@ -121,6 +139,23 @@ adrBST findMin(adrBST P){
     return P;
 }
 
+adrBST findMaxBidByBarang(adrBST P, adrBarang B) {
+    if (P == nullptr) {
+        return nullptr;
+    }
+
+    adrBST hasil = findMaxBidByBarang(P->right, B);
+    if (hasil != nullptr) {
+        return hasil;
+    }
+
+    if (P->bid != nullptr && P->bid->barang == B) {
+        return P;
+    }
+
+    return findMaxBidByBarang(P->left, B);
+}
+
 void preOrder(adrBST P){
     if (P != nullptr){
         cout << P->key << " ";
@@ -148,7 +183,7 @@ void postOrder(adrBST P){
 void displayDescending(adrBST P, adrBarang B){
     if (P != nullptr){
         displayDescending(P->right, B);
-        if (P->bid->barang == B){
+        if (P->bid != nullptr && P->bid->barang == B && P->bid->peserta != nullptr){
             cout << "ID Bid       : " << P->bid->info.IDBid << endl;
             cout << "Peserta      : " << P->bid->peserta->info.nama << endl;
             cout << "Nominal Bid  : Rp" << P->key << endl;
@@ -181,7 +216,7 @@ int heightBST(adrBST P){
 }
 
 void deleteBidsByBarang(BST &T, adrBarang B){
-    T.root = deleteBidsByBarang(T.root, B);
+    T.root = deleteBidsByBarangNode(T.root, B);
 }
 
 
@@ -193,7 +228,7 @@ adrBST deleteBidsByBarangNode(adrBST P, adrBarang B) {
     P->left = deleteBidsByBarangNode(P->left, B);
     P->right = deleteBidsByBarangNode(P->right, B);
 
-    if (P->bid->barang == B) {
+    if (P->bid != nullptr && P->bid->barang == B) {
         if (P->left == nullptr && P->right == nullptr) {
             delete P;
             return nullptr;
@@ -211,11 +246,7 @@ adrBST deleteBidsByBarangNode(adrBST P, adrBarang B) {
             P->key = successor->key;
             P->bid = successor->bid;
 
-            P->right = deleteNodeBST(
-                P->right,
-                successor->key,
-                successor->bid
-            );
+            P->right = deleteNodeBST(P->right, successor->key, successor->bid);
         }
     }
 
