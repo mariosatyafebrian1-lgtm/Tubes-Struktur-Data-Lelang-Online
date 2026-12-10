@@ -160,20 +160,20 @@ void displayDescending(adrBST P, adrBarang B){
 }
 
 int countNode(adrBST P){
-    if (P != nullptr){
+    if (P == nullptr){
         return 0;
     }
     return 1 + countNode(P->left) + countNode(P->right);
 }
 
 int heightBST(adrBST P){
-    if (P != nullptr){
+    if (P == nullptr){
         return 0;
     }
     int tinggiKiri = heightBST(P->left);
     int tinggiKanan = heightBST(P->right);
 
-    if (tinggiKiri < tinggiKanan){
+    if (tinggiKiri > tinggiKanan){
         return tinggiKiri + 1;
     }else{
         return tinggiKanan + 1;
@@ -181,11 +181,7 @@ int heightBST(adrBST P){
 }
 
 void deleteBidsByBarang(BST &T, adrBarang B){
-    adrBST P = T.root;
-
-    if (P != nullptr){
-        T.root = deleteBidsByBarang(P, B)
-    }
+    T.root = deleteBidsByBarang(T.root, B);
 }
 
 
