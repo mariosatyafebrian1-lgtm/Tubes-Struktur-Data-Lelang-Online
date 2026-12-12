@@ -2,6 +2,9 @@
 #include "BST/BST.h"
 
 void createList(MultiList &L) {
+/* I.S. : MultiList belum diinisialisasi.
+F.S. : List peserta, barang, dan relasi dalam keadaan kosong.*/
+
     L.peserta.first = nullptr;
 
     L.barang.first = nullptr;
@@ -12,18 +15,34 @@ void createList(MultiList &L) {
 }
 
 bool isEmptyPeserta(ListPeserta L) {
+/*I.S. : List peserta sudah tersedia.
+F.S. : Mengembalikan true jika list peserta kosong,
+       dan false jika tidak kosong.*/
+
     return L.first == nullptr;
 }
 
 bool isEmptyBarang(ListBarang L) {
+/*I.S. : List barang sudah tersedia.
+F.S. : Mengembalikan true jika list barang kosong,
+       dan false jika tidak kosong.*/
+
     return L.first == nullptr;
 }
 
 bool isEmptyRelasi(ListRelasi L) {
+/*I.S. : List relasi sudah tersedia.
+F.S. : Mengembalikan true jika list relasi kosong,
+       dan false jika tidak kosong.*/
+
     return L.first == nullptr;
 }
 
 adrPeserta createElemenPeserta(Peserta data) {
+/*I.S. : Data peserta sudah tersedia.
+F.S. : Terbentuk elemen peserta baru berisi data peserta
+       dengan pointer next bernilai nullptr.*/
+
     adrPeserta P = new elmPeserta;
 
     P->info = data;
@@ -33,6 +52,10 @@ adrPeserta createElemenPeserta(Peserta data) {
 }
 
 adrBarang createElemenBarang(Barang data) {
+/*I.S. : Data barang sudah tersedia.
+F.S. : Terbentuk elemen barang baru berisi data barang
+       dengan pointer next dan prev bernilai nullptr.*/
+
     adrBarang P = new elmBarang;
 
     P->info = data;
@@ -43,6 +66,10 @@ adrBarang createElemenBarang(Barang data) {
 }
 
 adrRelasi createElemenRelasi(Bid data,adrPeserta P,adrBarang B) {
+/*I.S. : Data bid, alamat peserta, dan alamat barang tersedia.
+F.S. : Terbentuk elemen relasi yang menghubungkan peserta,
+       barang, dan bid dengan pointer next dan prev nullptr.*/
+
     adrRelasi R = new elmRelasi;
 
     R->info = data;
@@ -57,6 +84,10 @@ adrRelasi createElemenRelasi(Bid data,adrPeserta P,adrBarang B) {
 }
 
 adrPeserta searchPeserta(ListPeserta L, string ID) {
+/*I.S. : List peserta dan ID peserta yang dicari tersedia.
+F.S. : Mengembalikan alamat elemen peserta jika ID ditemukan,
+       atau nullptr jika tidak ditemukan.*/
+
     adrPeserta P = L.first;
     adrPeserta hasil = nullptr;
 
@@ -72,6 +103,10 @@ adrPeserta searchPeserta(ListPeserta L, string ID) {
 }
 
 adrBarang searchBarang(ListBarang L, string kode) {
+/*I.S. : List barang dan kode barang yang dicari tersedia.
+F.S. : Mengembalikan alamat elemen barang jika kode ditemukan,
+       atau nullptr jika tidak ditemukan.*/
+
     adrBarang P = L.first;
     adrBarang hasil = nullptr;
 
@@ -87,6 +122,10 @@ adrBarang searchBarang(ListBarang L, string kode) {
 }
 
 adrRelasi searchRelasi(ListRelasi L, string IDBid) {
+/*I.S. : List relasi dan ID bid yang dicari tersedia.
+F.S. : Mengembalikan alamat elemen relasi jika ID bid ditemukan,
+       atau nullptr jika tidak ditemukan.*/
+
     adrRelasi R = L.first;
     adrRelasi hasil = nullptr;
 
@@ -102,17 +141,21 @@ adrRelasi searchRelasi(ListRelasi L, string IDBid) {
 }
 
 void addPeserta(ListPeserta &L, adrPeserta P) {
-    if (P != nullptr)){S
-        if (isEmptyPeserta(L)){
-            L.first = P;
-        }else{
-            P->next = L.first;
-            L.first = P;
-        }
+/*I.S. : List peserta tersedia dan elemen peserta baru tersedia.
+F.S. : Elemen peserta ditambahkan pada posisi pertama list
+       jika alamat elemen tidak nullptr.*/
+
+    if (P != nullptr) {
+        P->next = L.first;
+        L.first = P;
     }
 }
 
 void addBarang(ListBarang &L, adrBarang P) {
+/*I.S. : List barang tersedia dan elemen barang baru tersedia.
+F.S. : Elemen barang ditambahkan pada posisi terakhir list
+       jika alamat elemen tidak nullptr.*/
+
     if (P != nullptr) {
         P->next = nullptr;
         P->prev = nullptr;
@@ -129,6 +172,11 @@ void addBarang(ListBarang &L, adrBarang P) {
 }
 
 void addRelasi(ListRelasi &L, BST &T, adrRelasi R) {
+/*I.S. : List relasi, BST, dan elemen relasi baru tersedia.
+F.S. : Elemen relasi ditambahkan pada posisi pertama list
+       dan bid dimasukkan ke dalam BST jika alamat elemen
+       tidak nullptr.*/
+
     if (R != nullptr) {
         R->prev = nullptr;
         R->next = L.first;
@@ -146,6 +194,10 @@ void addRelasi(ListRelasi &L, BST &T, adrRelasi R) {
 }
 
 void deleteRelasi(ListRelasi &L, BST &T, adrRelasi R) {
+/*I.S. : List relasi, BST, dan alamat elemen relasi tersedia.
+F.S. : Node bid dihapus dari BST, elemen relasi dihapus
+       dari list, dan memorinya dibebaskan.*/
+
     if (R != nullptr) {
         deleteBST(T, R->info.nominal, R);
 
@@ -168,15 +220,19 @@ void deleteRelasi(ListRelasi &L, BST &T, adrRelasi R) {
 }
 
 void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID) {
+/*I.S. : List peserta, list relasi, BST, dan ID peserta tersedia.
+F.S. : Seluruh relasi yang terhubung dengan peserta dihapus
+       beserta node bid di BST, kemudian elemen peserta
+       dihapus dari list.*/
+
     adrPeserta P = searchPeserta(LP, ID);
-    adrRelasi R, temp;
-    adrPeserta Q;
 
     if (P != nullptr) {
-        R = LR.first;
+        adrRelasi R = LR.first;
 
+        // Menghapus seluruh relasi peserta
         while (R != nullptr) {
-            temp = R->next;
+            adrRelasi temp = R->next;
 
             if (R->peserta == P) {
                 deleteRelasi(LR, T, R);
@@ -185,10 +241,11 @@ void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID) {
             R = temp;
         }
 
+        // Menghapus peserta dari SLL
         if (P == LP.first) {
             LP.first = P->next;
         } else {
-            Q = LP.first;
+            adrPeserta Q = LP.first;
 
             while (Q->next != P) {
                 Q = Q->next;
@@ -196,16 +253,23 @@ void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID) {
 
             Q->next = P->next;
         }
+
         delete P;
     }
 }
 
 void deleteBarang(ListBarang &LB, ListRelasi &LR, BST &T, string kode) {
+/*I.S. : List barang, list relasi, BST, dan kode barang tersedia.
+F.S. : Seluruh relasi yang terhubung dengan barang dihapus
+       beserta node bid di BST, kemudian elemen barang
+       dihapus dari list.*/
+
     adrBarang P = searchBarang(LB, kode);
 
     if (P != nullptr) {
         adrRelasi R = LR.first;
 
+        // Menghapus seluruh relasi barang
         while (R != nullptr) {
             adrRelasi temp = R->next;
 
@@ -216,6 +280,7 @@ void deleteBarang(ListBarang &LB, ListRelasi &LR, BST &T, string kode) {
             R = temp;
         }
 
+        // Menghapus barang dari DLL
         if (P == LB.first && P == LB.last) {
             LB.first = nullptr;
             LB.last = nullptr;
@@ -235,6 +300,10 @@ void deleteBarang(ListBarang &LB, ListRelasi &LR, BST &T, string kode) {
 }
 
 bool isRelated(ListRelasi L,adrPeserta P,adrBarang B) {
+/*I.S. : List relasi, alamat peserta, dan alamat barang tersedia.
+F.S. : Mengembalikan true jika peserta memiliki relasi
+       dengan barang, dan false jika tidak memiliki relasi.*/
+
     adrRelasi R = L.first;
     bool ditemukan = false;
 
@@ -250,6 +319,9 @@ bool isRelated(ListRelasi L,adrPeserta P,adrBarang B) {
 }
 
 void displayPeserta(ListPeserta L) {
+/*I.S. : List peserta tersedia.
+F.S. : Seluruh data peserta ditampilkan ke layar.*/
+
     adrPeserta P = L.first;
 
     while (P != nullptr) {
@@ -263,6 +335,10 @@ void displayPeserta(ListPeserta L) {
 }
 
 void displayBarang(ListBarang L) {
+/*I.S. : List barang tersedia.
+F.S. : Seluruh data barang beserta status lelang ditampilkan
+       ke layar.*/
+
     adrBarang P = L.first;
 
     while (P != nullptr) {
@@ -284,6 +360,10 @@ void displayBarang(ListBarang L) {
 }
 
 void displayRelasi(ListRelasi L) {
+/*I.S. : List relasi tersedia.
+F.S. : Seluruh data bid beserta peserta dan barang yang
+       berhubungan ditampilkan ke layar.*/
+
     adrRelasi R = L.first;
 
     while (R != nullptr) {
@@ -299,6 +379,10 @@ void displayRelasi(ListRelasi L) {
 }
 
 void displayPesertaBarang(ListPeserta LP,ListRelasi LR) {
+/*I.S. : List peserta dan list relasi tersedia.
+F.S. : Seluruh peserta beserta barang yang pernah ditawar
+       dan nominal bid-nya ditampilkan ke layar.*/
+
     adrPeserta P = LP.first;
 
     while (P != nullptr) {
@@ -327,6 +411,10 @@ void displayPesertaBarang(ListPeserta LP,ListRelasi LR) {
 }
 
 void displayBarangPeserta(ListBarang LB,ListRelasi LR) {
+/*I.S. : List barang dan list relasi tersedia.
+F.S. : Seluruh barang beserta peserta yang pernah menawar
+       dan nominal bid-nya ditampilkan ke layar.*/
+
     adrBarang P = LB.first;
 
     while (P != nullptr) {
@@ -355,6 +443,9 @@ void displayBarangPeserta(ListBarang LB,ListRelasi LR) {
 }
 
 int countBidByPeserta(ListRelasi L, adrPeserta P) {
+/*I.S. : List relasi dan alamat peserta tersedia.
+F.S. : Mengembalikan jumlah bid yang dilakukan oleh peserta.*/
+
     adrRelasi R = L.first;
     int jumlah = 0;
 
@@ -370,6 +461,9 @@ int countBidByPeserta(ListRelasi L, adrPeserta P) {
 }
 
 int countBidByBarang(ListRelasi L, adrBarang B) {
+/*I.S. : List relasi dan alamat barang tersedia.
+F.S. : Mengembalikan jumlah bid yang dilakukan pada barang.*/
+
     adrRelasi R = L.first;
     int jumlah = 0;
 
@@ -383,3 +477,6 @@ int countBidByBarang(ListRelasi L, adrBarang B) {
 
     return jumlah;
 }
+
+
+
