@@ -75,30 +75,35 @@ struct MultiList {
     ListRelasi relasi;
 };
 
-
-
 void createList(MultiList &L);
+
 bool isEmptyPeserta(ListPeserta L);
 bool isEmptyBarang(ListBarang L);
 bool isEmptyRelasi(ListRelasi L);
+
 adrPeserta createElemenPeserta(Peserta data);
 adrBarang createElemenBarang(Barang data);
 adrRelasi createElemenRelasi(Bid data,adrPeserta P,adrBarang B);
+
 adrPeserta searchPeserta(ListPeserta L, string ID);
 adrBarang searchBarang(ListBarang L, string kode);
 adrRelasi searchRelasi(ListRelasi L, string IDBid);
+
 void addPeserta(ListPeserta &L, adrPeserta P);
 void addBarang(ListBarang &L, adrBarang P);
 void addRelasi(ListRelasi &L, BST &T, adrRelasi R);
+
 void deleteRelasi(ListRelasi &L, BST &T, adrRelasi R);
 void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID);
 void deleteBarang(ListBarang &LB, ListRelasi &LR, BST &T, string kode);
+
 bool isRelated(ListRelasi L,adrPeserta P,adrBarang B);
 void displayPeserta(ListPeserta L);
 void displayBarang(ListBarang L);
 void displayRelasi(ListRelasi L);
 void displayPesertaBarang(ListPeserta LP,ListRelasi LR);
 void displayBarangPeserta(ListBarang LB,ListRelasi LR);
+
 int countBidByPeserta(ListRelasi L, adrPeserta P);
 int countBidByBarang(ListRelasi L, adrBarang B);
 

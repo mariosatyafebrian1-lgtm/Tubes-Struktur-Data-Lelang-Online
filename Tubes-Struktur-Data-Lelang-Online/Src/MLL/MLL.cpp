@@ -102,9 +102,13 @@ adrRelasi searchRelasi(ListRelasi L, string IDBid) {
 }
 
 void addPeserta(ListPeserta &L, adrPeserta P) {
-    if (P != nullptr) {
-        P->next = L.first;
-        L.first = P;
+    if (P != nullptr)){S
+        if (isEmptyPeserta(L)){
+            L.first = P;
+        }else{
+            P->next = L.first;
+            L.first = P;
+        }
     }
 }
 
@@ -165,13 +169,14 @@ void deleteRelasi(ListRelasi &L, BST &T, adrRelasi R) {
 
 void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID) {
     adrPeserta P = searchPeserta(LP, ID);
+    adrRelasi R, temp;
+    adrPeserta Q;
 
     if (P != nullptr) {
-        adrRelasi R = LR.first;
+        R = LR.first;
 
-        // Menghapus seluruh relasi peserta
         while (R != nullptr) {
-            adrRelasi temp = R->next;
+            temp = R->next;
 
             if (R->peserta == P) {
                 deleteRelasi(LR, T, R);
@@ -180,11 +185,10 @@ void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID) {
             R = temp;
         }
 
-        // Menghapus peserta dari SLL
         if (P == LP.first) {
             LP.first = P->next;
         } else {
-            adrPeserta Q = LP.first;
+            Q = LP.first;
 
             while (Q->next != P) {
                 Q = Q->next;
@@ -192,7 +196,6 @@ void deletePeserta(ListPeserta &LP, ListRelasi &LR, BST &T, string ID) {
 
             Q->next = P->next;
         }
-
         delete P;
     }
 }
@@ -203,7 +206,6 @@ void deleteBarang(ListBarang &LB, ListRelasi &LR, BST &T, string kode) {
     if (P != nullptr) {
         adrRelasi R = LR.first;
 
-        // Menghapus seluruh relasi barang
         while (R != nullptr) {
             adrRelasi temp = R->next;
 
@@ -214,7 +216,6 @@ void deleteBarang(ListBarang &LB, ListRelasi &LR, BST &T, string kode) {
             R = temp;
         }
 
-        // Menghapus barang dari DLL
         if (P == LB.first && P == LB.last) {
             LB.first = nullptr;
             LB.last = nullptr;
@@ -382,6 +383,3 @@ int countBidByBarang(ListRelasi L, adrBarang B) {
 
     return jumlah;
 }
-
-
-

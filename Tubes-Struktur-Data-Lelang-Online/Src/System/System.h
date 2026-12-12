@@ -7,16 +7,12 @@
 void buatSistem(MultiList &L, BST &T);
 void tambahPeserta(MultiList &L);
 void tambahBarang(MultiList &L);
+void tambahDeposit(MultiList &L);
 void tampilBarang(ListBarang LB);
 void tampilPeserta(ListPeserta LP);
 void lakukanBid(MultiList &L, BST &T);
 adrRelasi cariBidTertinggi(ListRelasi LR, adrBarang B);
 void periksaWaktuLelang(MultiList &L);
-void buatSistem(MultiList &L, BST &T);
-void tambahPeserta(MultiList &L);
-void tambahBarang(MultiList &L);
-void tampilBarang(ListBarang LB);
-void tampilPeserta(ListPeserta LP);
 void lakukanBid(MultiList &L, BST &T);
 adrRelasi cariBidTertinggi(ListRelasi LR, adrBarang B);
 void periksaWaktuLelang(MultiList &L);

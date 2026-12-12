@@ -25,10 +25,11 @@ bool isEmpty(BST T){
     return T.root == nullptr;
 }
 adrBST createNodeBST(adrRelasi R){
+    adrBST P;
     if (R == nullptr){
         return nullptr;
     }
-    adrBST P = new elmBST;
+    P = new elmBST;
     P->key = R->info.nominal;
     P->bid = R;
     P->left = nullptr;
@@ -38,13 +39,14 @@ adrBST createNodeBST(adrRelasi R){
 }
 void insertBST(BST &T, adrRelasi R){
     adrBST P = createNodeBST(R);
+    adrBST Q, Parent;
 
     if (P != nullptr){
         if (isEmpty(T)){
             T.root = P;
         }else{
-            adrBST Q = T.root;
-            adrBST Parent = nullptr;
+            Q = T.root;
+            Parent = nullptr;
 
             while (Q != nullptr){
                 Parent = Q;
@@ -249,6 +251,5 @@ adrBST deleteBidsByBarangNode(adrBST P, adrBarang B) {
             P->right = deleteNodeBST(P->right, successor->key, successor->bid);
         }
     }
-
     return P;
 }

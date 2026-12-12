@@ -85,6 +85,31 @@ void tambahBarang(MultiList &L) {
     cout << "Lelang telah dimulai!" << endl;
 }
 
+void tambahDeposit(MultiList &L) {
+    string ID;
+    long long nominal;
+    adrPeserta P;
+
+    cout << "Masukkan ID Peserta: ";
+    cin >> ID;
+
+    P = searchPeserta(L.peserta, ID);
+
+    if (P != nullptr) {
+        cout << "Nominal Deposit: ";
+        cin >> nominal;
+
+        if (nominal > 0) {
+            P->info.saldoDeposit += nominal;
+            cout << "Deposit berhasil!";
+        } else {
+            cout << "Nominal tidak valid!";
+        }
+    } else {
+        cout << "Peserta tidak ditemukan!";
+    }
+}
+
 void tampilBarang(ListBarang LB) {
     adrBarang B = LB.first;
 
@@ -168,7 +193,6 @@ void lakukanBid(MultiList &L, BST &T) {
 
     cout << "\n=== MELAKUKAN BID ===" << endl;
 
-    // Memeriksa waktu lelang
     periksaWaktuLelang(L);
 
     cout << "Masukkan ID Peserta : ";
@@ -209,7 +233,6 @@ void lakukanBid(MultiList &L, BST &T) {
     cout << "Masukkan nominal bid : ";
     cin >> nominal;
 
-    // Memeriksa nominal bid
     if (tertinggi == nullptr) {
         if (nominal <= B->info.hargaAwal) {
             cout << "Bid harus lebih tinggi dari harga awal!" << endl;
@@ -220,22 +243,21 @@ void lakukanBid(MultiList &L, BST &T) {
             cout << "Bid harus lebih tinggi dari bid sebelumnya!" << endl;
             return;
         }
+        if (nominal > P->info.saldoDeposit) {
+            cout << "Saldo deposit tidak mencukupi!";
+            return;
+        }
     }
 
-    // Membuat data bid
     dataBid.IDBid = "BID" + to_string(nomorBid);
     dataBid.nominal = nominal;
     dataBid.urutanWaktu = nomorBid;
 
     nomorBid = nomorBid + 1;
 
-    // Membuat relasi peserta, barang, dan bid
     R = createElemenRelasi(dataBid, P, B);
 
-    addRelasi(L.relasi, R);
-
-    // Memasukkan bid ke BST
-    insertBST(T, R);
+    addRelasi(L.relasi, T, R);
 
     cout << "Bid berhasil dilakukan!" << endl;
 }
@@ -297,7 +319,6 @@ void tampilPemenang(MultiList L, adrBarang B) {
         return;
     }
 
-    // Memeriksa apakah waktu lelang sudah habis
     periksaWaktuLelang(L);
 
     cout << "\n=== HASIL LELANG ===" << endl;

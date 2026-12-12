@@ -27,6 +27,7 @@ bool isEmpty(BST T);
 adrBST createNodeBST(adrRelasi R);
 void insertBST(BST &T, adrRelasi R);
 adrBST searchBST(BST T, long long key);
+
 void deleteBST(BST &T, long long key, adrRelasi R);
 adrBST deleteNodeBST(adrBST P, long long key, adrRelasi R);
 
@@ -37,11 +38,10 @@ adrBST findMaxBidByBarang(adrBST P, adrBarang B);
 void preOrder(adrBST P);
 void inOrder(adrBST P);
 void postOrder(adrBST P);
-void displayDescending(adrBST P, adrBarang B);
 
+void displayDescending(adrBST P, adrBarang B);
 int countNode(adrBST P);
 int heightBST(adrBST P);
-
 void deleteBidsByBarang(BST &T, adrBarang B);
 adrBST deleteBidsByBarangNode(adrBST P, adrBarang B);
 
